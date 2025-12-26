@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Artist · ArtVista</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="header-content">
+        <div class="logo">ArtVista</div>
+        <div>
+          <button class="btn-primary" onclick="window.location.href='index.html'">
+            Switch Role
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="dashboard">
+      <div class="dashboard-header">
+        <h1>Artist Studio</h1>
+        <p>Upload and manage your artworks</p>
+      </div>
+
+      <form class="upload-form" id="uploadForm">
+        <div class="form-group">
+          <label>Title</label>
+          <input type="text" name="title" required>
+        </div>
+        <div class="form-group">
+          <label>Price</label>
+          <input type="text" name="price" placeholder="$1,250" required>
+        </div>
+        <div class="form-group">
+          <label>Image</label>
+          <input type="file" name="image" accept="image/*" required>
+        </div>
+        <button type="submit" class="btn-primary">Upload Artwork</button>
+      </form>
+
+      <div class="artwork-grid" id="artistGrid"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container" style="padding:1.5rem 1.5rem 2.5rem;">
+      <p>© 2025 ArtVista · Artist Studio</p>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+  <script>
+    renderArtworks('#artistGrid');
+
+    const uploadForm = document.getElementById('uploadForm');
+    uploadForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const formData = new FormData(uploadForm);
+      const file = formData.get('image');
+      const reader = new FileReader();
+
+      reader.onload = function (ev) {
+        artworks.unshift({
+          id: Date.now(),
+          title: formData.get('title'),
+          artist: 'You',
+          price: formData.get('price'),
+          image: ev.target.result,
+          history: 'New artwork added by the artist.',
+          category: 'contemporary',
+          sales: 0
+        });
+        saveArtworks();
+        renderArtworks('#artistGrid');
+        uploadForm.reset();
+        alert('Artwork uploaded successfully!');
+      };
+
+      reader.readAsDataURL(file);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Curator · ArtVista</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="header-content">
+        <div class="logo">ArtVista</div>
+        <div>
+          <button class="btn-primary" onclick="window.location.href='index.html'">
+            Switch Role
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="dashboard">
+      <div class="dashboard-header">
+        <h1>Curator</h1>
+        <p>Review artworks to build thematic exhibitions</p>
+      </div>
+
+      <div class="artwork-grid" id="curatorGrid"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container" style="padding:1.5rem 1.5rem 2.5rem;">
+      <p>© 2025 ArtVista · Curator Desk</p>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+  <script>
+    renderArtworks('#curatorGrid');
+  </script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ArtVista · Virtual Gallery</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="header-content">
+        <div class="logo">ArtVista</div>
+        <div>
+          <button class="btn-primary" onclick="window.location.href='login.html'">
+            Login
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="dashboard">
+      <div class="dashboard-header">
+        <h1>Select Your Role</h1>
+        <p>Choose your gallery experience</p>
+      </div>
+
+      <div class="role-grid">
+        <div class="role-card" data-role="admin">
+          <div style="font-size:3rem;margin-bottom:1rem;">👑</div>
+          <h3>Admin</h3>
+          <p style="color:#cbd5e1;">Manage platform</p>
+        </div>
+        <div class="role-card" data-role="artist">
+          <div style="font-size:3rem;margin-bottom:1rem;">🎨</div>
+          <h3>Artist</h3>
+          <p style="color:#cbd5e1;">Upload & sell</p>
+        </div>
+        <div class="role-card" data-role="visitor">
+          <div style="font-size:3rem;margin-bottom:1rem;">👁️</div>
+          <h3>Visitor</h3>
+          <p style="color:#cbd5e1;">Browse & buy</p>
+        </div>
+        <div class="role-card" data-role="curator">
+          <div style="font-size:3rem;margin-bottom:1rem;">🖼️</div>
+          <h3>Curator</h3>
+          <p style="color:#cbd5e1;">Curate exhibitions</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container" style="padding:1.5rem 1.5rem 2.5rem;">
+      <p>© 2025 ArtVista · Virtual Gallery</p>
+      <p style="font-size:0.9rem;color:#cbd5e1;">
+        Celebrating global art, culture, and virtual exhibitions.
+      </p>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+  <script>
+    document.querySelectorAll('.role-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const role = card.dataset.role;
+        localStorage.setItem(
+          'artvista_user',
+          JSON.stringify({ role: role, name: 'User' })
+        );
+        window.location.href = role + '.html';
+      });
+    });
+  </script>
+</body>
+</html>
+

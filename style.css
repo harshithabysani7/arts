@@ -1,0 +1,229 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --bg: linear-gradient(135deg, #0f0f23 0%, #1e1e3f 50%, #2a1d4d 100%);
+  --glass1: rgba(255,255,255,0.08);
+  --glass2: rgba(255,255,255,0.04);
+  --border: rgba(255,255,255,0.15);
+  --text: #f1f5f9;
+  --text-soft: #cbd5e1;
+  --accent: #fbbf24;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  font-family: 'Inter', sans-serif;
+  color: var(--text);
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* header */
+
+.header {
+  background: var(--glass1);
+  backdrop-filter: blur(24px);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: 1rem 0;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  background: linear-gradient(135deg, var(--accent), #f59e0b);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 700;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent), #f59e0b);
+  color: #0f172a;
+  border: none;
+  border-radius: 12px;
+  padding: 0.75rem 1.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .3s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(251,191,36,0.4);
+}
+
+/* dashboard */
+
+.dashboard {
+  padding: 4rem 0;
+  min-height: calc(100vh - 140px);
+}
+
+.dashboard-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.dashboard-header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3rem, 8vw, 6rem);
+  background: linear-gradient(135deg, var(--text), #e2e8f0);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.dashboard-header p {
+  margin-top: 1rem;
+  color: var(--text-soft);
+  font-size: 1.1rem;
+}
+
+/* role selector */
+
+.role-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.role-card {
+  background: var(--glass2);
+  backdrop-filter: blur(24px);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 2.5rem 2rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all .3s ease;
+}
+
+.role-card:hover {
+  background: var(--glass1);
+  transform: translateY(-8px);
+}
+
+/* artworks */
+
+.artwork-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 2rem;
+}
+
+.artwork-card {
+  background: var(--glass2);
+  backdrop-filter: blur(24px);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  overflow: hidden;
+  transition: all .4s ease;
+  cursor: pointer;
+}
+
+.artwork-card:hover {
+  transform: translateY(-12px);
+  border-color: rgba(251,191,36,0.3);
+}
+
+.artwork-image {
+  width: 100%;
+  height: 280px;
+}
+
+.artwork-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.artwork-info {
+  padding: 1.75rem;
+}
+
+.artwork-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+/* upload form */
+
+.upload-form {
+  max-width: 600px;
+  margin: 0 auto 3rem;
+  background: var(--glass1);
+  backdrop-filter: blur(24px);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 3rem;
+}
+
+.form-group {
+  margin-bottom: 2rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.75rem;
+  font-weight: 500;
+  color: var(--text-soft);
+}
+
+.form-group input,
+.form-group textarea {
+  background: var(--glass2);
+  backdrop-filter: blur(24px);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem;
+  width: 100%;
+  color: var(--text);
+  font-size: 1rem;
+}
+
+/* footer */
+
+.site-footer {
+  margin-top: 2rem;
+  background: rgba(15,15,35,0.9);
+  border-top: 1px solid var(--border);
+  backdrop-filter: blur(24px);
+  color: var(--text-soft);
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+/* responsive */
+
+@media (max-width: 768px) {
+  .artwork-grid {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .dashboard {
+    padding: 2.5rem 0;
+  }
+}
